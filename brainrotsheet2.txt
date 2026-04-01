@@ -1,0 +1,61 @@
+1. Melyik karakter vagyok?
+class Kutya { ... };	              →	Osztály Olga
+Kutya k("Rex");                       →	Objektum Oszkár / Példányosító Pál
+Kutya(string n) { nev=n; }	      →	Konstruktor Kristóf
+~Kutya() { delete adat; }	      →	Desztruktor Dezső
+class Kutya : public Allat	      →	Öröklődő Olivér
+virtual void hangotAd() = 0;	      →	Absztrakt Anikó
+void f() override { ... }	      →	Polimorf Péter
+private: int egyenleg;	              →	Bezáró Bence
+Allat* a = new Kutya();
+a->hangotAd(); // futáskor dől el     → Late Binding Lajos
+
+
+2.
+Töltsd ki a hiányzó részeket!
+a) Konstruktor Kristóf és Destruktor Dezső — add hozzá őket az osztályhoz!
+class Auto {
+public:
+	std::string marka;
+	int* ev;
+
+	Auto(std::string m) {
+	marka = m;
+	ev = new int(2024); }
+
+	~Auto() {delete ev;}
+};
+
+
+b) Bezáró Bence — javítsd ki a hozzáférési hibákat!
+class BankSzamla {
+	int egyenleg = 0;
+// Belülről látszik, kívülről nem → private
+	int hitelkeret = 50000;
+// Leszármazott is látja, kívülső nem → protected
+	 void befizet(int x);
+// Mindenki hívhatja → public };
+
+
+c) Polimorf Péter — mi a kimenet?
+Allat* allatok[] = { new Kutya(), new Macska(), new Kutya() };
+for (auto* a : allatok) a->hangotAd(); // Kimenetek sorban: Vau! Miau! Vau!
+
+
+3.
+// X osztály: class X { public: virtual void mozog() = 0; virtual void megall() = 0; virtual ~X() = default; };
+X = interfész
+→ mert teljes mértékben virtuális, nincs implementáció vagy állapot
+
+// Y osztály: class Y { public: virtual void mozog() = 0; void legzik() { /* van impl. */ } int energia = 100; };
+Y = absztrakt osztály
+→ van benne legalább egy teljesen virtuális függvény (virtual void mozog()), de van benne állapot (int energia..) és implementáció
+
+ 
+
+4. Early Eddie - Late Binding Lajos?
+Kutya k; k.ugat(); (ugat nem virtual)	                      →	EARLY, mert nem virtuális. Előre pontosan tudja a program mit kell előhívjon
+Allat* a = new Kutya(); a->hangotAd(); (virtual)	      →	LATE, virtual kulcsszó és a pointer miatt csak a vtable (virtuális tábla) alapján dől el, milyen hangot fog kiadni az állat. üggvény lesz lefuttatható
+osszeAdd<int>(3,4); (template)                                →	EARLY, a tempalte-ek előre készítenek megfelelő kódot.
+Függvény overloading (f(int) vs f(double))	              →	EARLY, a fordító a paraméter típusa alapján már előre tudja mit hív meg
+virtual void f() = 0; leszármazotton hívva	              →	LATE, bármi ami virtuális vagy öröklődésen ekresztül hívott, fordításkor dől el.
