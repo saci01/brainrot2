@@ -59,3 +59,46 @@ Allat* a = new Kutya(); a->hangotAd(); (virtual)	      →	LATE, virtual kulcssz
 osszeAdd<int>(3,4); (template)                                →	EARLY, a tempalte-ek előre készítenek megfelelő kódot.
 Függvény overloading (f(int) vs f(double))	              →	EARLY, a fordító a paraméter típusa alapján már előre tudja mit hív meg
 virtual void f() = 0; leszármazotton hívva	              →	LATE, bármi ami virtuális vagy öröklődésen ekresztül hívott, fordításkor dől el.
+
+
+5. 
+
+class Ember {
+private:
+    int ID;
+public:
+    void lelegzik(){};
+    virtual void beszel(){cout<<"beszel";}
+    std::string nev;
+    
+    Ember(string n="Nevtelen"){nev = n; } //kristof
+    
+    virtual ~Ember(){}; //dezso
+};
+
+class felnott: public Ember {
+    public:
+    virtual void beszel() override {cout<<"felnott hangon beszel"<<'\n';}
+    void dolgozik(){cout<<"dolgozom mert felnott vagyok"<<'\n';}
+    virtual void ruhathord(){cout<<"vasalt inget hordok"<<'\n';}
+};
+
+class ferfi: public felnott{
+public:
+    virtual void beszel() override {cout<<"felnott ferfi hangon beszel"<<'\n';}
+    void borotvalkozik(){cout<<"borotvalkozok"<<'\n';}
+    virtual void ruhathord() override {cout<<"vasalt inget hordok nyakkendovel"<<'\n';}
+};
+
+
+int main() {
+    ferfi* Janos = new ferfi();
+    Janos -> lelegzik(); //kozos
+    Janos -> beszel(); //polimorfizmus, beszel - felnott hangon beszel - felnott ferfi hangon beszel
+    Janos -> borotvalkozik(); //ferfi specifikus
+    Janos -> dolgozik(); //mert hogy o a felnottekhez is kapcsolodik
+    Janos -> ruhathord(); //polimorfizmus
+
+    delete Janos; 
+    return 0;
+}
